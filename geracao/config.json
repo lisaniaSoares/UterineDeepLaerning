@@ -1,0 +1,70 @@
+{
+  "model_cfg": {
+    "num_classes": 1,
+    "img_channels": 1,
+    "cond_channels": 5,
+    "base_ch": 64,
+    "ch_mult": [
+      1,
+      2,
+      4,
+      4
+    ],
+    "num_res_blocks": 2,
+    "attn_resolutions": [
+      32,
+      16
+    ],
+    "image_size": 128,
+    "dropout": 0.1
+  },
+  "classes": [
+    "endometrial_0a3",
+    "intramural_4",
+    "sem_mioma",
+    "subseroso_5a7",
+    "transmural"
+  ],
+  "mask_only": true,
+  "T": 1000,
+  "schedule": "cosine",
+  "args": {
+    "data_dir": "/content/data_umd",
+    "out_dir": "/content/drive/MyDrive/FGV/DeepLearning/projeto_umd/runs/ddpm128",
+    "batch_size": 16,
+    "lr": 0.0001,
+    "weight_decay": 0.0,
+    "warmup": 1000,
+    "max_steps": 20000,
+    "ema_decay": 0.999,
+    "T": 1000,
+    "schedule": "cosine",
+    "p_drop_class": 0.15,
+    "p_drop_mask": 0.1,
+    "mask_only": true,
+    "balanced": true,
+    "augment": true,
+    "base_ch": 64,
+    "ch_mult": [
+      1,
+      2,
+      4,
+      4
+    ],
+    "num_res_blocks": 2,
+    "attn_res": [
+      32,
+      16
+    ],
+    "dropout": 0.1,
+    "log_every": 100,
+    "eval_every": 2500,
+    "ckpt_every": 2000,
+    "sample_steps": 50,
+    "guidance": 2.0,
+    "num_workers": 2,
+    "resume": "/content/drive/MyDrive/FGV/DeepLearning/projeto_umd/runs/ddpm128/last.pt",
+    "no_amp": false,
+    "seed": 0
+  }
+}

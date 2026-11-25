@@ -1,0 +1,94 @@
+{
+  "classes": [
+    "endometrial_0a3",
+    "intramural_4",
+    "sem_mioma",
+    "subseroso_5a7",
+    "transmural"
+  ],
+  "grouping": "none",
+  "image_size": 128,
+  "num_mask_channels": 5,
+  "mask_channel_names": [
+    "fundo",
+    "parede_uterina",
+    "cavidade_uterina",
+    "mioma",
+    "cisto_naboth"
+  ],
+  "slices_per_split_class": {
+    "test": {
+      "subseroso_5a7": 301,
+      "sem_mioma": 188,
+      "transmural": 134,
+      "intramural_4": 77,
+      "endometrial_0a3": 53
+    },
+    "train": {
+      "subseroso_5a7": 1093,
+      "sem_mioma": 832,
+      "transmural": 413,
+      "intramural_4": 261,
+      "endometrial_0a3": 125
+    },
+    "val": {
+      "sem_mioma": 150,
+      "subseroso_5a7": 109,
+      "intramural_4": 55,
+      "transmural": 55,
+      "endometrial_0a3": 11
+    }
+  },
+  "patients_per_split_class": {
+    "test": {
+      "endometrial_0a3": 7,
+      "intramural_4": 21,
+      "sem_mioma": 52,
+      "subseroso_5a7": 38,
+      "transmural": 13
+    },
+    "train": {
+      "endometrial_0a3": 29,
+      "intramural_4": 80,
+      "sem_mioma": 180,
+      "subseroso_5a7": 138,
+      "transmural": 37
+    },
+    "val": {
+      "endometrial_0a3": 3,
+      "intramural_4": 12,
+      "sem_mioma": 30,
+      "subseroso_5a7": 21,
+      "transmural": 5
+    }
+  },
+  "args": {
+    "root": "..\\UMD",
+    "out_dir": "..\\data_umd",
+    "labels": null,
+    "id_col": "patient_id",
+    "figo_col": "figo",
+    "figo_from_mask": false,
+    "figo_from_geometry": true,
+    "multi_figo": "first",
+    "grouping": "none",
+    "min_patients_per_class": 3,
+    "id_regex": "UMD_\\d+_(\\d+)",
+    "image_size": 128,
+    "roi_margin": 0.15,
+    "roi_mode": "mask",
+    "roi_mm": 200.0,
+    "clip_percentiles": [
+      0.5,
+      99.5
+    ],
+    "slice_axis": -1,
+    "slice_mode": "uterus",
+    "min_myoma_pixels": 30,
+    "no_display_orientation": false,
+    "test_frac": 0.2,
+    "val_frac": 0.1,
+    "splits_csv": null,
+    "seed": 42
+  }
+}

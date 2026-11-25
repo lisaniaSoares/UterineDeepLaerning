@@ -1,0 +1,40 @@
+# --- Dados (grandes demais e/ou derivados; ver README para como obter/recriar) ---
+UMD/
+data_umd/
+data_umd.zip
+synth/
+*.nii
+*.nii.gz
+*.dcm
+*.npz
+
+# --- Pesos de modelos (arquivos > 100 MB não sobem para o GitHub) ---
+runs/
+*.pt
+*.pth
+*.ckpt
+
+# --- Saídas temporárias ---
+eval_*/
+ver_caso_*.png
+inspecao_umd.png
+
+# --- Python / editores / sistema ---
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- LaTeX (arquivos auxiliares de compilação) ---
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg

@@ -1,0 +1,68 @@
+{
+  "args": {
+    "ckpt": "/content/drive/MyDrive/DeepLearning/projeto_umd/runs/ddpm128/last.pt",
+    "data_dir": "/content/data_umd",
+    "out_dir": "/content/drive/MyDrive/DeepLearning/projeto_umd/synth",
+    "ratios": [
+      0.25,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "strategy": "balanced",
+    "guidance": 1.0,
+    "guidance_mode": "all",
+    "exclude_classes": [
+      "sem_mioma"
+    ],
+    "steps": 100,
+    "eta": 1.0,
+    "t_start": 950,
+    "batch_size": 32,
+    "no_mask_aug": false,
+    "elastic": true,
+    "no_ema": false,
+    "save_png": false,
+    "seed": 123
+  },
+  "ckpt_step": 20000,
+  "classes": [
+    "endometrial_0a3",
+    "intramural_4",
+    "sem_mioma",
+    "subseroso_5a7",
+    "transmural"
+  ],
+  "real_counts": {
+    "subseroso_5a7": 1093,
+    "transmural": 413,
+    "intramural_4": 261,
+    "endometrial_0a3": 125
+  },
+  "allocation": {
+    "0.25": {
+      "endometrial_0a3": 368,
+      "intramural_4": 233,
+      "subseroso_5a7": 0,
+      "transmural": 80
+    },
+    "0.5": {
+      "endometrial_0a3": 596,
+      "intramural_4": 459,
+      "subseroso_5a7": 0,
+      "transmural": 307
+    },
+    "1.0": {
+      "endometrial_0a3": 1029,
+      "intramural_4": 893,
+      "subseroso_5a7": 61,
+      "transmural": 741
+    },
+    "2.0": {
+      "endometrial_0a3": 1710,
+      "intramural_4": 1574,
+      "subseroso_5a7": 742,
+      "transmural": 1422
+    }
+  }
+}

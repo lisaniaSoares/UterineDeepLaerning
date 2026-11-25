@@ -1,0 +1,10 @@
+torch>=2.2
+torchvision>=0.17
+numpy
+scipy
+pandas
+scikit-learn
+nibabel
+matplotlib
+openpyxl   # leitura de planilhas .xlsx
+lpips      # métrica LPIPS
