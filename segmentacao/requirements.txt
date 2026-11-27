@@ -1,0 +1,33 @@
+
+# Deep Learning
+torch
+torchvision
+torchaudio
+
+# Medical Imaging
+monai
+nibabel
+SimpleITK
+
+# Data Processing
+numpy
+pandas
+scipy
+scikit-image
+scikit-learn
+
+# Visualization
+matplotlib
+seaborn
+
+# Evaluation
+torchmetrics
+torch-fidelity
+lpips
+
+# Utilities
+tqdm
+Pillow
+h5py
+jupyter
+ipykernel
