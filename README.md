@@ -20,26 +20,35 @@ máscaras anatômicas, melhoram um modelo de segmentação treinado com poucos d
 .
 ├── README.md
 ├── requirements.txt
-├── geracao/                 # pré-processamento, difusão, geração e avaliação
-│   ├── config.py            # rótulos das máscaras e classes geométricas
-│   ├── common.py            # funções auxiliares sem PyTorch
-│   ├── inspect_umd.py       # inspeção do dataset baixado
-│   ├── checar_nifti.py      # diagnóstico de arquivos NIfTI fora do padrão
-│   ├── preprocess.py        # NIfTI 3D -> fatias 2D 128x128 + divisão por paciente
-│   ├── ver_caso.py          # conferência visual imagem + máscara
-│   ├── dataset.py           # Dataset PyTorch e aumentos geométricos
-│   ├── model.py             # U-Net condicional
-│   ├── diffusion.py         # processo de difusão e amostrador DDIM
-│   ├── train_diffusion.py   # treino
-│   ├── sweep_sampling.py    # comparação de configurações de amostragem
-│   ├── generate.py          # geração do conjunto sintético (25/50/100/200 %)
-│   ├── evaluate_generation.py  # FID, KID, LPIPS e filtro de memorização
-│   └── make_hybrid_manifest.py # manifestos reais + sintéticas para a segmentação
-├── segmentacao/             # código do segmentador
+├── geracao/                         # pré-processamento, difusão, geração e avaliação
+│   ├── config.py                    # rótulos das máscaras e classes geométricas
+│   ├── common.py                    # funções auxiliares sem PyTorch
+│   ├── inspect_umd.py               # inspeção do dataset baixado
+│   ├── checar_nifti.py              # diagnóstico de arquivos NIfTI fora do padrão
+│   ├── preprocess.py                # NIfTI 3D -> fatias 2D 128x128 + divisão por paciente
+│   ├── ver_caso.py                  # conferência visual imagem + máscara
+│   ├── dataset.py                   # Dataset PyTorch e aumentos geométricos
+│   ├── model.py                     # U-Net condicional
+│   ├── diffusion.py                 # processo de difusão e amostrador DDIM
+│   ├── train_diffusion.py           # treino
+│   ├── sweep_sampling.py            # comparação de configurações de amostragem
+│   ├── generate.py                  # geração do conjunto sintético (25/50/100/200 %)
+│   ├── evaluate_generation.py       # FID, KID, LPIPS e filtro de memorização
+│   └── make_hybrid_manifest.py      # manifestos reais + sintéticas para a segmentação
+├── segmentacao/
+│   ├── results/                     # pasta com os resultados dos modelos treinados
+│   |   ├── attention_unet2d/
+│   |   ├── attention_unet_real_synthetic/
+│   |   └── unet2d/
+│   ├── src/                         # pasta com os arquivos para geração dos resultados de segmentação
+│   |   ├── generate_binary_mask.py  # geração das máscaras binárias dos leiomiomas
+│   |   ├── train_att_unet.py        # treino Attention Unet com dados reais
+│   |   ├── train_att_unet_misto.py  # treino Attention Unet com dados reais + sintéticos
+│   |   └── train_unet.py            # treino Unet com dados reais
 ├── notebooks/
-│   └── geracao_colab.ipynb  # roteiro executado no Google Colab (GPU T4)
-├── resultados/              # métricas e figuras pequenas (json, csv, png)
-└── relatorio/               # relatório final (LaTeX)
+│   └── geracao_colab.ipynb          # roteiro executado no Google Colab (GPU T4)
+├── resultados/                      # métricas e figuras pequenas (json, csv, png)
+└── relatorio/                       # relatório final (LaTeX)
 ```
 
 Dados, pesos e imagens geradas **não** estão no repositório (ver `.gitignore`). Os pesos
@@ -60,6 +69,8 @@ Problemas encontrados no download e como foram tratados:
   máscara, usadas só para estratificar a divisão e balancear a geração.
 
 ## Como reproduzir
+
+## Geração das imagens sintéticas 
 
 ### 1. Pré-processamento (no computador, não precisa de GPU)
 
@@ -98,7 +109,7 @@ python evaluate_generation.py --data_dir DATA --synth_dir SYNTH --out EVAL --dro
 python make_hybrid_manifest.py --data_dir DATA --synth_dir SYNTH
 ```
 
-## Resultados da geração
+### Resultados da geração
 
 | Métrica (pool sintético × treino real) | Valor |
 |---|---|
@@ -106,4 +117,23 @@ python make_hybrid_manifest.py --data_dir DATA --synth_dir SYNTH
 | KID global | 0,020 ± 0,002 |
 | Amostras marcadas como memorizadas | 0 de 5.448 |
 
-<!-- Completar: FID real×real (referência), LPIPS em validação, resultados da segmentação -->
+## Segmentação dos leiomiomas
+Para executar os experimentos de segmentação, acesse a pasta `segmentacao/` e instale as dependências necessárias utilizando o arquivo `requirements.txt`. Em seguida, execute os scripts disponíveis em `segmentacao/src/`, de acordo com o modelo desejado.
+
+O script `generate_binary_mask.py` é responsável pela geração das máscaras binárias dos leiomiomas, por isso deve ser rodado primeiro. Após essa etapa, os modelos podem ser treinados individualmente:
+
+- `train_unet.py`: treinamento da U-Net com imagens reais;
+- `train_att_unet.py`: treinamento da Attention U-Net com imagens reais;
+- `train_att_unet_misto.py`: treinamento da Attention U-Net com imagens reais e sintéticas, em proporções iguais.
+
+Caso deseje, é possivel alterar a proporção de imagens sintéticas utilizadas no teste acessando o arquivo train_att_unet_misto.py e modificando o parâmetro SYNTHETIC_PERCENTAGE. 
+
+Os resultados dos treinamentos e das avaliações são armazenados em `segmentacao/results/`, separados por arquitetura.
+
+### Resultados da segmentação
+
+| Métrica | U-Net (reais) | Attention U-Net (reais) | Attention U-Net (reais + sintéticas) |
+|---|---:|---:|---:|
+| Dice validação (máximo) | 0,6500 | 0,6632 | 0,7525 |
+| Dice médio teste | 0,3158 | 0,3580 | 0,3100 |
+| IoU médio teste | 0,2340 | 0,2731 | 0,2297 |
